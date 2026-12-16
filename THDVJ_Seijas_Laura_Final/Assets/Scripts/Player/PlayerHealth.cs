@@ -16,12 +16,19 @@ public class PlayerHealth : MonoBehaviour
     private Renderer[] playerRenderers;
     private bool isDead = false;
 
+    private Color originalColor;
+    private float flashDuration = 0.15f;
+
     void Start()
     {
         spawnPosition = transform.position;
         controller = GetComponent<CharacterController>();
         movement = GetComponent<PlayerMovement>();
         playerRenderers = GetComponentsInChildren<Renderer>();
+        if (playerRenderers.Length > 0)
+        {
+            originalColor = playerRenderers[0].material.color;
+        }
 
         if (stats != null)
         {
@@ -47,6 +54,7 @@ public class PlayerHealth : MonoBehaviour
         currentHealth -= damage;
         currentHealth = Mathf.Max(currentHealth, 0);
         UpdateUI();
+        StartCoroutine(DamageFlash());
 
         if (currentHealth <= 0)
         {
@@ -91,6 +99,21 @@ public class PlayerHealth : MonoBehaviour
         if (healthText != null)
         {
             healthText.text = "Lives: " + currentHealth;
+        }
+    }
+
+    System.Collections.IEnumerator DamageFlash()
+    {
+        foreach (Renderer rend in playerRenderers)
+        {
+            rend.material.color = Color.red;
+        }
+
+        yield return new WaitForSeconds(flashDuration);
+
+        foreach (Renderer rend in playerRenderers)
+        {
+            rend.material.color = originalColor;
         }
     }
 }

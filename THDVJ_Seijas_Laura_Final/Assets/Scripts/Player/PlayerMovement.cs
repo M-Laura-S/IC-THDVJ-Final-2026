@@ -47,4 +47,14 @@ public class PlayerMovement : MonoBehaviour
         // Apply movement
         controller.Move(movement * Time.deltaTime);
     }
+
+    public bool IsFalling()
+    {
+        return verticalVelocity < 0f;
+    }
+
+    public void Bounce()
+    {
+        verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+    }
 }

@@ -11,9 +11,16 @@ public class PlayerMovement : MonoBehaviour
     private CharacterController controller;
     private float verticalVelocity;
 
+    public CharacterStats stats;
+
     void Start()
     {
         controller = GetComponent<CharacterController>();
+        if (stats != null)
+        {
+            speed = stats.movementSpeed;
+            jumpHeight = stats.jumpHeight;
+        }
     }
 
     void Update()

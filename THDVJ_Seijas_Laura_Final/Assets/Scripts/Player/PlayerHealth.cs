@@ -14,11 +14,18 @@ public class PlayerHealth : MonoBehaviour
     private PlayerMovement movement;
     private bool isDead = false;
 
+    public CharacterStats stats;
+
     void Start()
     {
         spawnPosition = transform.position;
         controller = GetComponent<CharacterController>();
         movement = GetComponent<PlayerMovement>();
+
+        if (stats != null)
+        {
+            maxHealth = stats.maxHealth;
+        }
 
         currentHealth = maxHealth;
         UpdateUI();

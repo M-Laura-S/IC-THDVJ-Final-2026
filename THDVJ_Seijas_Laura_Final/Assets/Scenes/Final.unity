@@ -3462,6 +3462,7 @@ MonoBehaviour:
   speed: 6
   jumpHeight: 2
   gravity: -20
+  stats: {fileID: 11400000, guid: acbfda3867b2db54aa1400b94c975825, type: 2}
 --- !u!143 &1239059718
 CharacterController:
   m_ObjectHideFlags: 0
@@ -3585,6 +3586,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   maxHealth: 3
   healthText: {fileID: 909005787}
+  stats: {fileID: 11400000, guid: acbfda3867b2db54aa1400b94c975825, type: 2}
 --- !u!43 &1256841295
 Mesh:
   m_ObjectHideFlags: 0

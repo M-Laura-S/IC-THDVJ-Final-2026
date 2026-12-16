@@ -1,5 +1,7 @@
 
 
+
+
 using UnityEngine;
 
 public class PlayerAttack : MonoBehaviour
@@ -13,32 +15,24 @@ public class PlayerAttack : MonoBehaviour
 
     void OnControllerColliderHit(ControllerColliderHit hit)
     {
-        if (hit.collider.CompareTag("Enemy"))
+        if (!hit.collider.CompareTag("Enemy")) return;
+
+        // Only attack when landing on the enemy from above.
+        if (!playerMovement.IsFalling() || hit.normal.y < 0.5f)
         {
-            Debug.Log("Player collided with Enemy");
+            return;
+        }
 
-            Vector3 direction = (
-                transform.position - hit.collider.transform.position
-            ).normalized;
+        EnemyHealth enemy = hit.collider.GetComponentInParent<EnemyHealth>();
 
-            float dot = Vector3.Dot(direction, Vector3.up);
-
-            Debug.Log("Dot Product: " + dot);
-
-            if (playerMovement.IsFalling() && dot > 0.2f)
-            {
-                EnemyHealth enemy = hit.collider.GetComponentInParent<EnemyHealth>();
-
-                if (enemy != null)
-                {
-                    Debug.Log("STOMP SUCCESS!");
-
-                    enemy.TakeDamage(1);
-                    playerMovement.Bounce();
-                }
-            }
+        if (enemy != null)
+        {
+            enemy.TakeDamage(1);
+            playerMovement.Bounce();
         }
     }
 }
+
+
 
 

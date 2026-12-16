@@ -57,4 +57,9 @@ public class PlayerMovement : MonoBehaviour
     {
         verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
     }
+
+    public void ResetMovement()
+    {
+        verticalVelocity = 0f;
+    }
 }

@@ -6,21 +6,22 @@ public class PlayerHealth : MonoBehaviour
 {
     [Header("Health")]
     public int maxHealth = 3;
+    public CharacterStats stats;
     public Text healthText;
 
     private int currentHealth;
     private Vector3 spawnPosition;
     private CharacterController controller;
     private PlayerMovement movement;
+    private Renderer[] playerRenderers;
     private bool isDead = false;
-
-    public CharacterStats stats;
 
     void Start()
     {
         spawnPosition = transform.position;
         controller = GetComponent<CharacterController>();
         movement = GetComponent<PlayerMovement>();
+        playerRenderers = GetComponentsInChildren<Renderer>();
 
         if (stats != null)
         {
@@ -45,7 +46,6 @@ public class PlayerHealth : MonoBehaviour
 
         currentHealth -= damage;
         currentHealth = Mathf.Max(currentHealth, 0);
-
         UpdateUI();
 
         if (currentHealth <= 0)
@@ -57,9 +57,13 @@ public class PlayerHealth : MonoBehaviour
     void Die()
     {
         isDead = true;
-
         controller.enabled = false;
         movement.enabled = false;
+
+        foreach (Renderer rend in playerRenderers)
+        {
+            rend.enabled = false;
+        }
 
         Debug.Log("Player died! Press F1 to respawn.");
     }
@@ -67,13 +71,16 @@ public class PlayerHealth : MonoBehaviour
     void Respawn()
     {
         transform.position = spawnPosition;
-
         currentHealth = maxHealth;
         isDead = false;
 
+        foreach (Renderer rend in playerRenderers)
+        {
+            rend.enabled = true;
+        }
+
         movement.enabled = true;
         movement.ResetMovement();
-
         controller.enabled = true;
 
         UpdateUI();
@@ -87,3 +94,4 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 }
+
